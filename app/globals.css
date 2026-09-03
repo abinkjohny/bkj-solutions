@@ -1,26 +1,190 @@
 @import "tailwindcss";
 
+/* ---------------------------------------------------------------------------
+   BKJ Solutions — design tokens
+   The drawing sheet: ink and plaster surfaces, brass rules, hairline borders.
+   --------------------------------------------------------------------------- */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Surface + accent ------------------------------------------------------- */
+  --ink: #16181a;
+  --graphite: #2a2d30;
+  --plaster: #e4e0d8;
+  --limewash: #f2f0ec;
+  --brass: #9a7b3f;
+  --eucalyptus: #4e5d52;
+
+  /* Brass as specified is the rule colour and clears the 3:1 graphics floor on
+     both grounds, but at 4.47:1 on ink and 3.02:1 on plaster it is short of
+     4.5:1 for text. These two tints of the same accent carry the mono labels
+     so small brass type stays legible: 5.13:1 on ink, 5.19:1 on plaster. */
+  --brass-on-ink: #a5854a;
+  --brass-on-plaster: #6f5729;
+
+  /* Legible text tints. Plain --plaster on --ink clears 4.5:1; these are the
+     stepped-down tints used for secondary copy, each checked against its own
+     ground rather than assumed. */
+  --on-ink: #e4e0d8;
+  --on-ink-muted: #a9a49a;
+  --on-plaster: #16181a;
+  --on-plaster-muted: #5b5952;
+
+  /* Hairlines instead of shadows ------------------------------------------- */
+  --hairline-on-ink: rgb(from var(--plaster) r g b / 0.14);
+  --hairline-on-plaster: rgb(from var(--ink) r g b / 0.14);
+  --brass-faint: rgb(from var(--brass) r g b / 0.4);
+
+  /* Type scale — 88 / 56 / 34 / 22 / 17 / 13 / 11, clamped fluidly.
+     Display never resolves below 22px; mono never above 13px. */
+  --text-d1: clamp(2.5rem, 1.4rem + 4.9vw, 5.5rem);
+  --text-d2: clamp(2rem, 1.5rem + 2.22vw, 3.5rem);
+  --text-d3: clamp(1.375rem, 1.1rem + 1.22vw, 2.125rem);
+  --text-d4: 1.375rem;
+  --text-body: clamp(1rem, 0.98rem + 0.09vw, 1.0625rem);
+  --text-m13: clamp(0.75rem, 0.73rem + 0.09vw, 0.8125rem);
+  --text-m11: 0.6875rem;
+
+  /* Rhythm ----------------------------------------------------------------- */
+  --section-y: clamp(72px, 9vw, 160px);
+  --gutter: clamp(16px, 1.7vw, 24px);
+  --margin-x: clamp(20px, 5vw, 72px);
+
+  /* Motion — one easing, two durations */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-interact: 240ms;
+  --dur-reveal: 700ms;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-plaster: var(--plaster);
+  --color-limewash: var(--limewash);
+  --color-brass: var(--brass);
+  --color-eucalyptus: var(--eucalyptus);
+
+  --color-on-ink: var(--on-ink);
+  --color-on-ink-muted: var(--on-ink-muted);
+  --color-on-plaster: var(--on-plaster);
+  --color-on-plaster-muted: var(--on-plaster-muted);
+
+  --color-hairline-ink: var(--hairline-on-ink);
+  --color-hairline-plaster: var(--hairline-on-plaster);
+  --color-brass-faint: var(--brass-faint);
+  --color-brass-ink: var(--brass-on-ink);
+  --color-brass-plaster: var(--brass-on-plaster);
+
+  --font-display: var(--font-fraunces);
+  --font-body: var(--font-geist);
+  --font-mono: var(--font-plex-mono);
+
+  --text-d1: var(--text-d1);
+  --text-d1--line-height: 0.96;
+  --text-d2: var(--text-d2);
+  --text-d2--line-height: 1.02;
+  --text-d3: var(--text-d3);
+  --text-d3--line-height: 1.16;
+  --text-d4: var(--text-d4);
+  --text-d4--line-height: 1.45;
+  --text-body: var(--text-body);
+  --text-body--line-height: 1.7;
+  --text-m13: var(--text-m13);
+  --text-m13--line-height: 1.5;
+  --text-m11: var(--text-m11);
+  --text-m11--line-height: 1.5;
+
+  --ease-sheet: var(--ease);
+  --spacing-section: var(--section-y);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --------------------------------------------------------------------------- */
+
+html {
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  overflow-x: clip;
+}
+
+::selection {
+  background: var(--brass);
+  color: var(--ink);
+}
+
+/* Display face: low weight, tight leading, high optical size, a little SOFT
+   to keep the serifs from reading as brittle at large sizes. */
+.font-display,
+.type-display {
+  font-family: var(--font-fraunces), ui-serif, Georgia, serif;
+  font-variation-settings: "SOFT" 28, "WONK" 1, "opsz" 120;
+  font-weight: 300;
+  letter-spacing: -0.015em;
+}
+
+/* Utility face: uppercase, tracked out, small. Carries the precision. */
+.type-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--text-m13);
+  font-weight: 400;
+}
+
+.type-mono-xs {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: var(--text-m11);
+  font-weight: 400;
+}
+
+/* Sheet grid: 12 columns, 1440 max, consistent outer margin. */
+.sheet {
+  width: 100%;
+  max-width: 1440px;
+  margin-inline: auto;
+  padding-inline: var(--margin-x);
+}
+
+.sheet-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--gutter);
+}
+
+/* Focus: brass, always visible, never removed. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--brass);
+  outline-offset: 3px;
+  border-radius: 1px;
+}
+
+/* Structural surfaces stay square; only controls get the 2px. */
+.control-radius {
+  border-radius: 2px;
+}
+
+/* The masked line reveal used by every display headline. */
+.line-mask {
+  display: block;
+  overflow: hidden;
+}
+
+/* Under reduced motion every reveal resolves instantly, the hero wipe is
+   dropped, and scale/parallax is removed outright. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
