@@ -13,10 +13,10 @@ import { LinkUnderline } from "@/features/common/components/link-underline";
  * Anything missing is topped up from the front of the list.
  */
 const FEATURED = [
-  "paddington-terrace",
-  "bowral-house",
-  "newtown-cafe",
   "surry-hills-apartment",
+  "newtown-cafe",
+  "marrickville-flat",
+  "chatswood-clinic",
 ];
 
 function featured(): Project[] {

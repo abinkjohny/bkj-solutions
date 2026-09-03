@@ -5,7 +5,6 @@ import { formatArea } from "@/lib/utils/common/format";
 export function ScheduleTable({ project }: { project: Project }) {
   const rows: { term: string; value: string }[] = [
     { term: "Sheet", value: project.code },
-    { term: "Client type", value: project.rating.clientRole ?? project.typology },
     { term: "Location", value: `${project.city}, ${project.typology}` },
     { term: "Internal area", value: `${formatArea(project.areaSqm)} m²` },
     { term: "Duration", value: `${project.durationWeeks} weeks on site` },

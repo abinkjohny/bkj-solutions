@@ -17,18 +17,6 @@ export type ImageRef = {
 
 export type Typology = "Residential" | "Commercial" | "Renovation";
 
-export type Rating = {
-  /** 1–5, one decimal. */
-  overall: number;
-  design: number;
-  execution: number;
-  timeliness: number;
-  /** Omit where the client did not give one. Nothing is invented to fill it. */
-  quote?: string;
-  client: string;
-  clientRole?: string;
-};
-
 export type Project = {
   slug: string;
   /** Sheet number shown in the title block, e.g. "BKJ-2024-11". */
@@ -45,5 +33,4 @@ export type Project = {
   cover: ImageRef;
   gallery: ImageRef[];
   beforeAfter?: { before: ImageRef; after: ImageRef };
-  rating: Rating;
 };

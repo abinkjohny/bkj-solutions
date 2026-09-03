@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { aggregate, firm } from "@/content/projects";
+import { firm } from "@/content/projects";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
@@ -55,7 +55,7 @@ export default function OpengraphImage() {
                 textTransform: "uppercase",
               }}
             >
-              {`${aggregate.overall.toFixed(1)} / 5 · ${aggregate.count} projects`}
+              {`${firm.handedOver} projects handed over`}
             </div>
             <div style={{ flex: 1, height: 2, background: BRASS }} />
             <div style={{ width: 2, height: 18, background: BRASS }} />

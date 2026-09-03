@@ -8,7 +8,7 @@ import {
   TitleBlock,
   TitleBlockProvider,
 } from "@/features/common/components/title-block";
-import { aggregate, firm } from "@/content/projects";
+import { firm } from "@/content/projects";
 
 /* Display — warmth. Low weight, tight leading, the SOFT and WONK axes loaded
    so the optical-size setting in globals.css has something to move. */
@@ -79,13 +79,6 @@ function JsonLd() {
       "Renovation and remodelling",
       "Turnkey project management",
     ],
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: aggregate.overall,
-      reviewCount: aggregate.count,
-      bestRating: 5,
-      worstRating: 1,
-    },
   };
 
   return (

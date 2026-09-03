@@ -22,11 +22,17 @@ export default async function ProjectsPage(props: PageProps<"/projects">) {
       ? (requested as Typology)
       : "All";
 
+  // Stated from the records, so it stays true as projects are added.
+  const years = projects.map((project) => project.year);
+  const first = Math.min(...years);
+  const last = Math.max(...years);
+  const span = first === last ? String(first) : `${first}—${last}`;
+
   return (
     <div className="bg-ink">
       <div className="sheet pt-36 md:pt-44">
         <p className="type-mono-xs text-on-ink-muted">
-          {projects.length} projects · 2023 — 2025
+          {projects.length} projects · {span}
         </p>
         <MaskedLines
           as="h1"

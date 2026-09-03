@@ -14,7 +14,7 @@ export function PositionStatement() {
       <div className="sheet sheet-grid relative gap-y-12">
         <Reveal className="col-span-12 md:col-span-9 lg:col-start-3 lg:col-end-9">
           <p className="type-display text-d3 text-on-plaster">
-            BKJ Solutions is a nine-person studio in Wollongong that designs and
+            BKJ Solutions is an interiors studio in Wollongong that designs and
             builds interiors for homeowners and for businesses that have to keep
             trading while the work happens. We measure the site before we quote,
             we hand over a fixed bill of quantities, and we run our own site
@@ -24,17 +24,19 @@ export function PositionStatement() {
 
         <dl className="col-span-12 self-end sm:col-span-8 md:col-span-3 lg:col-start-10 lg:col-end-13">
           <div className="border-t border-hairline-plaster pt-4">
-            <dt className="type-mono-xs text-on-plaster-muted">Years operating</dt>
-            <dd className="type-display mt-2 text-d3 tabular-nums text-on-plaster">
-              {2026 - firm.founded}
-            </dd>
-          </div>
-          <div className="mt-8 border-t border-hairline-plaster pt-4">
             <dt className="type-mono-xs text-on-plaster-muted">
               Projects handed over
             </dt>
             <dd className="type-display mt-2 text-d3 tabular-nums text-on-plaster">
               {firm.handedOver}
+            </dd>
+          </div>
+          {/* A young firm has no tenure to quote, so the second figure is the
+              thing that actually separates it from a builder who sub-lets. */}
+          <div className="mt-8 border-t border-hairline-plaster pt-4">
+            <dt className="type-mono-xs text-on-plaster-muted">Site team</dt>
+            <dd className="type-display mt-2 text-d3 text-on-plaster">
+              In-house
             </dd>
           </div>
         </dl>

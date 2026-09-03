@@ -17,7 +17,6 @@ const SITEMAP: { heading: string; links: { href: string; label: string }[] }[] =
     links: [
       { href: "/#services", label: "Services" },
       { href: "/#process", label: "How we work" },
-      { href: "/#ratings", label: "Client ratings" },
       { href: "/#enquiry", label: "Send an enquiry" },
     ],
   },
@@ -126,7 +125,8 @@ export function SiteFooter() {
           <div>
             <dt className="type-mono-xs text-on-ink-muted">Drawn by</dt>
             <dd className="type-mono-xs mt-1 text-on-ink">
-              BKJ in-house · © {firm.founded}–2026
+              BKJ in-house · ©{" "}
+              {firm.founded === 2026 ? 2026 : `${firm.founded}–2026`}
             </dd>
           </div>
         </dl>

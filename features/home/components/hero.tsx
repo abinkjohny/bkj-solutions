@@ -25,7 +25,7 @@ type Slide = { image: ImageRef; project?: Project };
  * projects, each credited, so the carousel argues the case rather than just
  * cycling scenery.
  */
-const FOLLOWING = ["paddington-terrace", "newtown-cafe", "bowral-house"];
+const FOLLOWING = ["marrickville-flat", "newtown-cafe", "chatswood-clinic"];
 
 const SLIDES: Slide[] = [
   { image: heroLiving },

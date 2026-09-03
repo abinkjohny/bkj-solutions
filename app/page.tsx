@@ -6,13 +6,12 @@ import { PositionStatement } from "@/features/home/components/position-statement
 import { Services } from "@/features/home/components/services";
 import { SelectedProjects } from "@/features/home/components/selected-projects";
 import { Process } from "@/features/home/components/process";
-import { Ratings } from "@/features/home/components/ratings";
 import { Enquiry } from "@/features/home/components/enquiry";
 
 export const metadata: Metadata = {
   title: "BKJ Solutions — interiors, renovation and turnkey fit-out",
   description:
-    "A nine-person interiors studio in Wollongong working across Sydney and regional NSW. We measure the site before we quote, hand over a fixed bill of quantities and run our own site team.",
+    "An interiors studio in Wollongong working across Sydney and regional NSW. We measure the site before we quote, hand over a fixed bill of quantities and run our own site team.",
   alternates: { canonical: "/" },
 };
 
@@ -23,7 +22,6 @@ const SECTIONS = [
   { id: "services", label: "Services" },
   { id: "projects", label: "Selected projects" },
   { id: "process", label: "How we work" },
-  { id: "ratings", label: "Client ratings" },
   { id: "enquiry", label: "Enquiry" },
 ];
 
@@ -58,11 +56,8 @@ export default function HomePage() {
         <Process />
       </Section>
 
-      <Section id="ratings" label="What clients rated us on" index={6} total={total}>
-        <Ratings />
-      </Section>
 
-      <Section id="enquiry" label="Enquiry" index={7} total={total}>
+      <Section id="enquiry" label="Enquiry" index={6} total={total}>
         <Enquiry />
       </Section>
     </>

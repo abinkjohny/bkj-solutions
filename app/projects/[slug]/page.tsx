@@ -7,7 +7,6 @@ import { DimensionLine } from "@/features/common/components/dimension-line";
 import { MaskedLines } from "@/features/common/components/reveal";
 import { Gallery } from "@/features/projects/components/gallery";
 import { BeforeAfter } from "@/features/projects/components/before-after";
-import { RatingBlock } from "@/features/projects/components/rating-block";
 import { ScheduleTable } from "@/features/projects/components/schedule-table";
 import { NextProject } from "@/features/projects/components/next-project";
 import { formatArea } from "@/lib/utils/common/format";
@@ -57,7 +56,6 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
     ...(project.beforeAfter
       ? [{ id: "before-after", label: "Before / after" }]
       : []),
-    { id: "rating", label: "Client rating" },
   ];
 
   const jsonLd = {
@@ -70,20 +68,6 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
     locationCreated: { "@type": "Place", name: project.city },
     description: project.summary,
     image: project.cover.src,
-    ...(project.rating.quote
-      ? {
-          review: {
-            "@type": "Review",
-            reviewRating: {
-              "@type": "Rating",
-              ratingValue: project.rating.overall,
-              bestRating: 5,
-            },
-            author: { "@type": "Person", name: project.rating.client },
-            reviewBody: project.rating.quote,
-          },
-        }
-      : {}),
   };
 
   return (
@@ -220,18 +204,6 @@ export default async function ProjectPage(props: PageProps<"/projects/[slug]">) 
         </section>
       ) : null}
 
-      {/* Client rating */}
-      <section id="rating" aria-labelledby="rating-heading" className="bg-ink">
-        <div className="sheet">
-          <div className="flex items-center gap-5 sm:gap-8">
-            <h2 id="rating-heading" className="type-mono-xs shrink-0 text-on-ink-muted">
-              Client rating
-            </h2>
-            <DimensionLine className="min-w-0 flex-1" label="Verbatim" decorative />
-          </div>
-        </div>
-        <RatingBlock project={project} />
-      </section>
 
       <NextProject project={next} />
     </>
